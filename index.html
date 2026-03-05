@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
   <header class="header">
@@ -28,17 +28,50 @@
 
     <section class="about">
       <div class="container">
-        <h2>О канале</h2>
+        <h2 class="section-label">О канале</h2>
         <p>Генерация аниме-арта и комиксов с помощью нейросетей. Туториалы, обзоры и идеи для творчества.</p>
       </div>
     </section>
 
+    <!-- Форма: предложить пост -->
+    <section class="post-form-section">
+      <div class="container">
+        <h2 class="section-label">Предложить пост</h2>
+        <div class="card">
+          <div class="card-content">
+            <p class="card-description" style="margin-bottom: 1rem;">Опишите идею поста или текст — откроется Telegram, где можно отправить предложение в канал.</p>
+            <form id="post-form" class="form-group" action="https://t.me/genkai_ai" target="_blank" rel="noopener" method="get">
+              <div class="form-group">
+                <label class="form-label" for="post-text">Текст поста или идея</label>
+                <textarea id="post-text" class="form-textarea" name="text" placeholder="Напишите, что хотите предложить в канал…" rows="4"></textarea>
+              </div>
+              <div class="post-form-actions">
+                <button type="submit" class="btn btn-primary">Открыть в Telegram и отправить</button>
+                <a href="https://t.me/genkai_ai" class="btn btn-outline" target="_blank" rel="noopener">Просто открыть канал</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Виджет канала Telegram (официальный preview) + ссылка на ленту -->
     <section class="telegram-widget-section">
       <div class="container">
-        <h2>Лента канала</h2>
-        <div class="telegram-widget-wrap">
-          <div class="telegram-widget-inner">
-            <iframe src="https://t.me/s/genkai_ai?embed=1" title="GENKAI — посты в Telegram"></iframe>
+        <h2 class="section-label">Канал в Telegram</h2>
+        <div class="gradient-border-wrap">
+          <div class="gradient-border-inner">
+            <div class="telegram-card-inner">
+              <div class="tg-channel-widget">
+                <!-- Официальный iframe-превью канала (работает стабильно) -->
+                <iframe src="https://t.me/genkai_ai?embed=1" title="GENKAI — канал в Telegram" class="tg-preview-iframe"></iframe>
+              </div>
+              <div class="tg-feed-link-wrap">
+                <a href="https://t.me/s/genkai_ai" class="tg-feed-link" target="_blank" rel="noopener">
+                  Смотреть все посты в ленте →
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -46,7 +79,7 @@
 
     <section class="links">
       <div class="container">
-        <h2>Ссылки</h2>
+        <h2 class="section-label">Ссылки</h2>
         <ul class="link-list">
           <li><a href="https://t.me/genkai_ai" target="_blank" rel="noopener">Telegram — GENKAI - Anime AI</a></li>
           <li><a href="https://youtube.com/@GENKAIx" target="_blank" rel="noopener">YouTube — GENKAIx</a></li>
@@ -61,5 +94,15 @@
       <p>GENKAI — Anime AI · Предложка открыта</p>
     </div>
   </footer>
+
+  <script>
+    // Подставляем текст в ссылку Telegram при отправке формы
+    document.getElementById('post-form').addEventListener('submit', function(e) {
+      var text = document.getElementById('post-text').value.trim();
+      if (text) {
+        this.action = 'https://t.me/genkai_ai?text=' + encodeURIComponent(text);
+      }
+    });
+  </script>
 </body>
 </html>
