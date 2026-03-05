@@ -14,6 +14,7 @@
     <div class="container">
       <a href="/" class="logo">GENKAI</a>
       <span class="tagline">Anime AI</span>
+      <a href="admin.html" class="header-admin-link">Админка</a>
     </div>
   </header>
 
@@ -33,7 +34,15 @@
       </div>
     </section>
 
-    <!-- Форма: предложить пост -->
+    <section class="news-section">
+      <div class="container">
+        <h2 class="section-label">Новости</h2>
+        <div id="news-list" class="news-list">
+          <p class="news-loading" id="news-loading">Загрузка…</p>
+        </div>
+      </div>
+    </section>
+
     <section class="post-form-section">
       <div class="container">
         <h2 class="section-label">Предложить пост</h2>
@@ -55,7 +64,6 @@
       </div>
     </section>
 
-    <!-- Виджет канала Telegram (официальный preview) + ссылка на ленту -->
     <section class="telegram-widget-section">
       <div class="container">
         <h2 class="section-label">Канал в Telegram</h2>
@@ -63,13 +71,10 @@
           <div class="gradient-border-inner">
             <div class="telegram-card-inner">
               <div class="tg-channel-widget">
-                <!-- Официальный iframe-превью канала (работает стабильно) -->
                 <iframe src="https://t.me/genkai_ai?embed=1" title="GENKAI — канал в Telegram" class="tg-preview-iframe"></iframe>
               </div>
               <div class="tg-feed-link-wrap">
-                <a href="https://t.me/s/genkai_ai" class="tg-feed-link" target="_blank" rel="noopener">
-                  Смотреть все посты в ленте →
-                </a>
+                <a href="https://t.me/s/genkai_ai" class="tg-feed-link" target="_blank" rel="noopener">Смотреть все посты в ленте →</a>
               </div>
             </div>
           </div>
@@ -96,13 +101,45 @@
   </footer>
 
   <script>
-    // Подставляем текст в ссылку Telegram при отправке формы
     document.getElementById('post-form').addEventListener('submit', function(e) {
       var text = document.getElementById('post-text').value.trim();
-      if (text) {
-        this.action = 'https://t.me/genkai_ai?text=' + encodeURIComponent(text);
-      }
+      if (text) this.action = 'https://t.me/genkai_ai?text=' + encodeURIComponent(text);
     });
+    (function() {
+      var STORAGE_KEY = 'genkai_posts';
+      var listEl = document.getElementById('news-list');
+      var loadingEl = document.getElementById('news-loading');
+      function formatDate(dateStr) {
+        var d = new Date(dateStr);
+        return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+      }
+      function renderPost(post) {
+        var img = post.image ? '<img src="' + post.image + '" alt="" class="news-card-image">' : '';
+        return '<article class="news-card card">' +
+          (img ? '<div class="news-card-media">' + img + '</div>' : '') +
+          '<div class="news-card-body">' +
+          '<time class="news-card-date">' + formatDate(post.date) + '</time>' +
+          '<h3 class="news-card-title">' + (post.title || '').replace(/</g, '&lt;') + '</h3>' +
+          '<p class="news-card-excerpt">' + (post.excerpt || post.body || '').replace(/</g, '&lt;') + '</p>' +
+          (post.body && post.body !== (post.excerpt || '') ? '<p class="news-card-text">' + post.body.replace(/</g, '&lt;') + '</p>' : '') +
+          '</div></article>';
+      }
+      function render(all) {
+        if (!all.length) { listEl.innerHTML = '<p class="news-empty">Пока нет новостей.</p>'; return; }
+        all.sort(function(a, b) { return new Date(b.date) - new Date(a.date); });
+        listEl.innerHTML = all.map(renderPost).join('');
+      }
+      function loadLocalPosts() {
+        try { var raw = localStorage.getItem(STORAGE_KEY); return raw ? JSON.parse(raw) : []; } catch (e) { return []; }
+      }
+      fetch('posts.json').then(function(r) { return r.ok ? r.json() : []; }).catch(function() { return []; })
+        .then(function(jsonPosts) {
+          var local = loadLocalPosts();
+          var merged = jsonPosts.concat(local);
+          if (loadingEl) loadingEl.remove();
+          render(merged);
+        });
+    })();
   </script>
 </body>
 </html>
