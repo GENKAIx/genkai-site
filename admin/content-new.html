@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Новый материал — Админка GENKAI</title>
+  <link rel="stylesheet" href="../css/site.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="admin-root">
+    <header class="site-header">
+      <div class="container">
+        <a href="../index.html" class="site-logo">GENKAI</a>
+        <nav class="site-nav">
+          <a href="index.html">Дашборд</a>
+          <a href="content.html">Материалы</a>
+          <a href="#" id="logout">Выйти</a>
+        </nav>
+      </div>
+    </header>
+    <main class="section admin-layout">
+      <div class="container">
+        <h1 class="admin-title">Новый материал</h1>
+        <form id="form" class="card" style="padding:1.5rem; max-width:600px;">
+          <div class="form-group">
+            <label class="form-label">Тип</label>
+            <select id="type" class="form-input" required>
+              <option value="case">Кейс</option>
+              <option value="article">Статья</option>
+              <option value="glossary">Термин (словарь)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Заголовок</label>
+            <input type="text" id="title" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Slug (URL)</label>
+            <input type="text" id="slug" class="form-input" placeholder="nazvanie-materiala">
+          </div>
+          <div class="form-group" id="excerpt-wrap">
+            <label class="form-label">Краткое описание</label>
+            <textarea id="excerpt" class="form-textarea" rows="2"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Текст</label>
+            <textarea id="body" class="form-textarea" rows="6" required></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Дата</label>
+            <input type="date" id="date" class="form-input" required>
+          </div>
+          <div class="admin-toolbar">
+            <button type="submit" class="btn">Сохранить</button>
+            <a href="content.html" class="btn btn-outline">Отмена</a>
+          </div>
+        </form>
+      </div>
+    </main>
+    <footer class="site-footer"><div class="container"><p>Админка GENKAI</p></div></footer>
+  </div>
+  <script>
+    if (sessionStorage.getItem('genkai_admin_ok') !== '1') { location.replace('login.html'); }
+    document.getElementById('logout').onclick = function(e) { e.preventDefault(); sessionStorage.removeItem('genkai_admin_ok'); location.replace('login.html'); };
+
+    var keys = { case: 'genkai_cases', article: 'genkai_articles', glossary: 'genkai_glossary' };
+    document.getElementById('date').value = new Date().toISOString().slice(0, 10);
+    document.getElementById('type').onchange = function() {
+      document.getElementById('excerpt-wrap').style.display = this.value === 'glossary' ? 'none' : 'block';
+    };
+    document.getElementById('form').onsubmit = function(e) {
+      e.preventDefault();
+      var type = document.getElementById('type').value;
+      var key = keys[type];
+      var list = [];
+      try { var r = localStorage.getItem(key); if (r) list = JSON.parse(r); } catch (e) {}
+      var maxId = 0;
+      list.forEach(function(i) { var n = parseInt(i.id,10); if (!isNaN(n) && n > maxId) maxId = n; });
+      var id = String(maxId + 1);
+      var slug = document.getElementById('slug').value.trim() || id;
+      slug = slug.replace(/\s+/g, '-').toLowerCase();
+      var item = {
+        id: id,
+        slug: slug,
+        title: document.getElementById('title').value.trim(),
+        excerpt: type === 'glossary' ? '' : document.getElementById('excerpt').value.trim(),
+        body: document.getElementById('body').value.trim(),
+        date: document.getElementById('date').value,
+        image: ''
+      };
+      list.push(item);
+      localStorage.setItem(key, JSON.stringify(list));
+      location.replace('content.html');
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Материалы — Админка GENKAI</title>
+  <link rel="stylesheet" href="../css/site.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="admin-root">
+    <header class="site-header">
+      <div class="container">
+        <a href="../index.html" class="site-logo">GENKAI</a>
+        <nav class="site-nav">
+          <a href="index.html">Дашборд</a>
+          <a href="content.html">Материалы</a>
+          <a href="#" id="logout">Выйти</a>
+        </nav>
+      </div>
+    </header>
+    <main class="section admin-layout">
+      <div class="container">
+        <h1 class="admin-title">Материалы</h1>
+        <div class="admin-toolbar">
+          <a href="content-new.html" class="btn">Создать</a>
+        </div>
+        <div id="table-wrap"></div>
+      </div>
+    </main>
+    <footer class="site-footer"><div class="container"><p>Админка GENKAI</p></div></footer>
+  </div>
+  <script>
+    if (sessionStorage.getItem('genkai_admin_ok') !== '1') { location.replace('login.html'); }
+    document.getElementById('logout').onclick = function(e) { e.preventDefault(); sessionStorage.removeItem('genkai_admin_ok'); location.replace('login.html'); };
+
+    (function() {
+      var keys = [{ key: 'genkai_cases', type: 'case', label: 'Кейс' }, { key: 'genkai_articles', type: 'article', label: 'Статья' }, { key: 'genkai_glossary', type: 'glossary', label: 'Термин' }];
+      var all = [];
+      keys.forEach(function(k) {
+        try {
+          var raw = localStorage.getItem(k.key);
+          var arr = raw ? JSON.parse(raw) : [];
+          arr.forEach(function(i) { all.push({ type: k.type, typeLabel: k.label, id: i.id, title: i.title, slug: i.slug, date: i.date }); });
+        } catch (e) {}
+      });
+      var wrap = document.getElementById('table-wrap');
+      if (!all.length) { wrap.innerHTML = '<p style="color:var(--text-muted)">Нет материалов. <a href="content-new.html">Создать</a></p>'; return; }
+      all.sort(function(a,b) { return new Date(b.date||0) - new Date(a.date||0); });
+      var html = '<table class="admin-table"><thead><tr><th>Тип</th><th>Название</th><th>Дата</th><th></th></tr></thead><tbody>';
+      all.forEach(function(i) {
+        html += '<tr><td>' + (i.typeLabel||'') + '</td><td>' + (i.title||'').replace(/</g,'&lt;') + '</td><td>' + (i.date||'') + '</td><td><a href="content-edit.html?type=' + i.type + '&id=' + encodeURIComponent(i.id) + '">Изменить</a></td></tr>';
+      });
+      html += '</tbody></table>';
+      wrap.innerHTML = html;
+    })();
+  </script>
+</body>
+</html>

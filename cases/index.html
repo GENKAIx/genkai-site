@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кейсы — GENKAI</title>
+  <link rel="stylesheet" href="../css/site.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="site-logo">GENKAI</a>
+      <nav class="site-nav">
+        <a href="../index.html">Резюме</a>
+        <a href="index.html">Кейсы</a>
+        <a href="../articles/index.html">Статьи</a>
+        <a href="../glossary/index.html">Нейрословарь</a>
+        <a href="../admin/login.html">Админка</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <h1 class="section-title">Кейсы</h1>
+      <div id="list" class="card-list">Загрузка…</div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>GENKAI — Anime AI</p></div>
+  </footer>
+  <script>
+    (function() {
+      var list = document.getElementById('list');
+      var localKey = 'genkai_cases';
+      function load() {
+        fetch('../data/cases.json').then(function(r) { return r.ok ? r.json() : []; }).catch(function() { return []; })
+          .then(function(data) {
+            try { var loc = localStorage.getItem(localKey); if (loc) data = data.concat(JSON.parse(loc)); } catch (e) {}
+            if (!data.length) { list.innerHTML = '<p style="color:var(--text-muted)">Пока нет кейсов.</p>'; return; }
+            data.sort(function(a,b) { return new Date(b.date) - new Date(a.date); });
+            list.innerHTML = data.map(function(i) {
+              var d = new Date(i.date).toLocaleDateString('ru-RU');
+              return '<a class="card-item" href="../item.html?type=case&slug=' + encodeURIComponent(i.slug || i.id) + '">' +
+                '<h3>' + (i.title || '').replace(/</g,'&lt;') + '</h3>' +
+                '<p>' + (i.excerpt || '').replace(/</g,'&lt;') + '</p>' +
+                '<span class="meta">' + d + '</span></a>';
+            }).join('');
+          });
+      }
+      load();
+    })();
+  </script>
+</body>
+</html>

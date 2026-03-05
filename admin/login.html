@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход — Админка GENKAI</title>
+  <link rel="stylesheet" href="../css/site.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="gate" class="admin-gate">
+    <div class="card">
+      <h2 style="margin-bottom:0.5rem;">Вход в админку</h2>
+      <p style="color:var(--text-muted); font-size:0.9375rem; margin-bottom:1rem;">Введите пароль.</p>
+      <form id="form">
+        <div class="form-group">
+          <label class="form-label" for="pw">Пароль</label>
+          <input type="password" id="pw" class="form-input" autocomplete="current-password">
+        </div>
+        <p id="err" class="admin-login-error"></p>
+        <button type="submit" class="btn">Войти</button>
+      </form>
+    </div>
+  </div>
+  <script>
+    var ADMIN_PASSWORD = 'genkai2025';
+    var SESSION_KEY = 'genkai_admin_ok';
+    var gate = document.getElementById('gate');
+    if (sessionStorage.getItem(SESSION_KEY) === '1') {
+      location.replace('index.html');
+      throw new Error();
+    }
+    document.getElementById('form').onsubmit = function(e) {
+      e.preventDefault();
+      var err = document.getElementById('err');
+      if (document.getElementById('pw').value === ADMIN_PASSWORD) {
+        sessionStorage.setItem(SESSION_KEY, '1');
+        location.replace('index.html');
+      } else {
+        err.textContent = 'Неверный пароль';
+      }
+    };
+  </script>
+</body>
+</html>

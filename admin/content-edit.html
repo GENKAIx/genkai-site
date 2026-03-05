@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Редактирование — Админка GENKAI</title>
+  <link rel="stylesheet" href="../css/site.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="admin-root">
+    <header class="site-header">
+      <div class="container">
+        <a href="../index.html" class="site-logo">GENKAI</a>
+        <nav class="site-nav">
+          <a href="index.html">Дашборд</a>
+          <a href="content.html">Материалы</a>
+          <a href="#" id="logout">Выйти</a>
+        </nav>
+      </div>
+    </header>
+    <main class="section admin-layout">
+      <div class="container">
+        <h1 class="admin-title">Редактирование</h1>
+        <div id="form-wrap">Загрузка…</div>
+      </div>
+    </main>
+    <footer class="site-footer"><div class="container"><p>Админка GENKAI</p></div></footer>
+  </div>
+  <script>
+    if (sessionStorage.getItem('genkai_admin_ok') !== '1') { location.replace('login.html'); }
+    document.getElementById('logout').onclick = function(e) { e.preventDefault(); sessionStorage.removeItem('genkai_admin_ok'); location.replace('login.html'); };
+
+    (function() {
+      var params = new URLSearchParams(location.search);
+      var type = params.get('type');
+      var id = params.get('id');
+      var keys = { case: 'genkai_cases', article: 'genkai_articles', glossary: 'genkai_glossary' };
+      var key = keys[type];
+      var wrap = document.getElementById('form-wrap');
+      if (!key || !id) { wrap.innerHTML = 'Не указан тип или id.'; return; }
+      var list = [];
+      try { var r = localStorage.getItem(key); if (r) list = JSON.parse(r); } catch (e) {}
+      var item = null;
+      for (var i = 0; i < list.length; i++) { if (list[i].id == id) { item = list[i]; break; } }
+      if (!item) { wrap.innerHTML = 'Материал не найден.'; return; }
+      wrap.innerHTML = '<form id="form" class="card" style="padding:1.5rem; max-width:600px;">' +
+        '<div class="form-group"><label class="form-label">Тип</label><input type="text" class="form-input" value="' + (type==='case'?'Кейс':type==='article'?'Статья':'Термин') + '" disabled></div>' +
+        '<div class="form-group"><label class="form-label">Заголовок</label><input type="text" id="title" class="form-input" value="' + (item.title||'').replace(/"/g,'&quot;') + '" required></div>' +
+        '<div class="form-group"><label class="form-label">Slug</label><input type="text" id="slug" class="form-input" value="' + (item.slug||'').replace(/"/g,'&quot;') + '"></div>' +
+        (type !== 'glossary' ? '<div class="form-group"><label class="form-label">Краткое описание</label><textarea id="excerpt" class="form-textarea" rows="2">' + (item.excerpt||'').replace(/</g,'&lt;').replace(/"/g,'&quot;') + '</textarea></div>' : '') +
+        '<div class="form-group"><label class="form-label">Текст</label><textarea id="body" class="form-textarea" rows="6" required>' + (item.body||'').replace(/</g,'&lt;').replace(/"/g,'&quot;') + '</textarea></div>' +
+        '<div class="form-group"><label class="form-label">Дата</label><input type="date" id="date" class="form-input" value="' + (item.date||'') + '" required></div>' +
+        '<div class="admin-toolbar"><button type="submit" class="btn">Сохранить</button><a href="content.html" class="btn btn-outline">Отмена</a> <button type="button" id="del" class="btn btn-outline" style="color:#dc2626; border-color:#dc2626;">Удалить</button></div></form>';
+      document.getElementById('form').onsubmit = function(e) {
+        e.preventDefault();
+        item.title = document.getElementById('title').value.trim();
+        item.slug = document.getElementById('slug').value.trim() || item.id;
+        if (type !== 'glossary') item.excerpt = document.getElementById('excerpt').value.trim();
+        item.body = document.getElementById('body').value.trim();
+        item.date = document.getElementById('date').value;
+        var idx = -1;
+        for (var j = 0; j < list.length; j++) { if (list[j].id == id) { idx = j; break; } }
+        if (idx >= 0) list[idx] = item;
+        localStorage.setItem(key, JSON.stringify(list));
+        location.replace('content.html');
+      };
+      document.getElementById('del').onclick = function() {
+        if (!confirm('Удалить материал?')) return;
+        var newList = [];
+        for (var j = 0; j < list.length; j++) { if (list[j].id != id) newList.push(list[j]); }
+        list = newList;
+        localStorage.setItem(key, JSON.stringify(list));
+        location.replace('content.html');
+      };
+    })();
+  </script>
+</body>
+</html>

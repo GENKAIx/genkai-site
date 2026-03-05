@@ -3,143 +3,56 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GENKAI — Anime AI</title>
-  <link rel="stylesheet" href="style.css">
+  <title>GENKAI — Резюме</title>
+  <link rel="stylesheet" href="css/site.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-  <header class="header">
+  <header class="site-header">
     <div class="container">
-      <a href="/" class="logo">GENKAI</a>
-      <span class="tagline">Anime AI</span>
-      <a href="admin.html" class="header-admin-link">Админка</a>
+      <a href="index.html" class="site-logo">GENKAI</a>
+      <nav class="site-nav">
+        <a href="index.html">Резюме</a>
+        <a href="cases/index.html">Кейсы</a>
+        <a href="articles/index.html">Статьи</a>
+        <a href="glossary/index.html">Нейрословарь</a>
+        <a href="admin/login.html">Админка</a>
+      </nav>
     </div>
   </header>
 
   <main>
     <section class="hero">
       <div class="container">
-        <h1>GENKAI</h1>
-        <p class="hero-desc">Создание аниме и комиксов с помощью AI технологий</p>
-        <a href="https://t.me/genkai_ai" class="btn btn-primary" target="_blank" rel="noopener">Перейти в Telegram</a>
-      </div>
-    </section>
-
-    <section class="about">
-      <div class="container">
-        <h2 class="section-label">О канале</h2>
-        <p>Генерация аниме-арта и комиксов с помощью нейросетей. Туториалы, обзоры и идеи для творчества.</p>
-      </div>
-    </section>
-
-    <section class="news-section">
-      <div class="container">
-        <h2 class="section-label">Новости</h2>
-        <div id="news-list" class="news-list">
-          <p class="news-loading" id="news-loading">Загрузка…</p>
+        <h1>Привет!</h1>
+        <p class="hero-desc">Создание аниме и комиксов с помощью AI. Туториалы, кейсы и идеи для творчества.</p>
+        <div class="cta-grid">
+          <a href="cases/index.html" class="btn">Все кейсы</a>
+          <a href="articles/index.html" class="btn btn-outline">Все статьи</a>
         </div>
       </div>
     </section>
 
-    <section class="post-form-section">
+    <section class="section">
       <div class="container">
-        <h2 class="section-label">Предложить пост</h2>
-        <div class="card">
-          <div class="card-content">
-            <p class="card-description" style="margin-bottom: 1rem;">Опишите идею поста или текст — откроется Telegram, где можно отправить предложение в канал.</p>
-            <form id="post-form" class="form-group" action="https://t.me/genkai_ai" target="_blank" rel="noopener" method="get">
-              <div class="form-group">
-                <label class="form-label" for="post-text">Текст поста или идея</label>
-                <textarea id="post-text" class="form-textarea" name="text" placeholder="Напишите, что хотите предложить в канал…" rows="4"></textarea>
-              </div>
-              <div class="post-form-actions">
-                <button type="submit" class="btn btn-primary">Открыть в Telegram и отправить</button>
-                <a href="https://t.me/genkai_ai" class="btn btn-outline" target="_blank" rel="noopener">Просто открыть канал</a>
-              </div>
-            </form>
-          </div>
+        <h2 class="section-title">Что здесь есть?</h2>
+        <p style="margin-bottom: 1.5rem; color: var(--text-muted);">
+          Кейсы и статьи о применении нейросетей в креативе, нейрословарь и контакты для сотрудничества.
+        </p>
+        <div class="cta-grid">
+          <a href="https://t.me/genkai_ai" class="btn" target="_blank" rel="noopener">Telegram</a>
+          <a href="https://youtube.com/@GENKAIx" class="btn btn-outline" target="_blank" rel="noopener">YouTube</a>
         </div>
-      </div>
-    </section>
-
-    <section class="telegram-widget-section">
-      <div class="container">
-        <h2 class="section-label">Канал в Telegram</h2>
-        <div class="gradient-border-wrap">
-          <div class="gradient-border-inner">
-            <div class="telegram-card-inner">
-              <div class="tg-channel-widget">
-                <iframe src="https://t.me/genkai_ai?embed=1" title="GENKAI — канал в Telegram" class="tg-preview-iframe"></iframe>
-              </div>
-              <div class="tg-feed-link-wrap">
-                <a href="https://t.me/s/genkai_ai" class="tg-feed-link" target="_blank" rel="noopener">Смотреть все посты в ленте →</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="links">
-      <div class="container">
-        <h2 class="section-label">Ссылки</h2>
-        <ul class="link-list">
-          <li><a href="https://t.me/genkai_ai" target="_blank" rel="noopener">Telegram — GENKAI - Anime AI</a></li>
-          <li><a href="https://youtube.com/@GENKAIx" target="_blank" rel="noopener">YouTube — GENKAIx</a></li>
-          <li>Связь: <a href="https://t.me/neuro_slav" target="_blank" rel="noopener">@neuro_slav</a></li>
-        </ul>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="site-footer">
     <div class="container">
       <p>GENKAI — Anime AI · Предложка открыта</p>
     </div>
   </footer>
-
-  <script>
-    document.getElementById('post-form').addEventListener('submit', function(e) {
-      var text = document.getElementById('post-text').value.trim();
-      if (text) this.action = 'https://t.me/genkai_ai?text=' + encodeURIComponent(text);
-    });
-    (function() {
-      var STORAGE_KEY = 'genkai_posts';
-      var listEl = document.getElementById('news-list');
-      var loadingEl = document.getElementById('news-loading');
-      function formatDate(dateStr) {
-        var d = new Date(dateStr);
-        return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
-      }
-      function renderPost(post) {
-        var img = post.image ? '<img src="' + post.image + '" alt="" class="news-card-image">' : '';
-        return '<article class="news-card card">' +
-          (img ? '<div class="news-card-media">' + img + '</div>' : '') +
-          '<div class="news-card-body">' +
-          '<time class="news-card-date">' + formatDate(post.date) + '</time>' +
-          '<h3 class="news-card-title">' + (post.title || '').replace(/</g, '&lt;') + '</h3>' +
-          '<p class="news-card-excerpt">' + (post.excerpt || post.body || '').replace(/</g, '&lt;') + '</p>' +
-          (post.body && post.body !== (post.excerpt || '') ? '<p class="news-card-text">' + post.body.replace(/</g, '&lt;') + '</p>' : '') +
-          '</div></article>';
-      }
-      function render(all) {
-        if (!all.length) { listEl.innerHTML = '<p class="news-empty">Пока нет новостей.</p>'; return; }
-        all.sort(function(a, b) { return new Date(b.date) - new Date(a.date); });
-        listEl.innerHTML = all.map(renderPost).join('');
-      }
-      function loadLocalPosts() {
-        try { var raw = localStorage.getItem(STORAGE_KEY); return raw ? JSON.parse(raw) : []; } catch (e) { return []; }
-      }
-      fetch('posts.json').then(function(r) { return r.ok ? r.json() : []; }).catch(function() { return []; })
-        .then(function(jsonPosts) {
-          var local = loadLocalPosts();
-          var merged = jsonPosts.concat(local);
-          if (loadingEl) loadingEl.remove();
-          render(merged);
-        });
-    })();
-  </script>
 </body>
 </html>

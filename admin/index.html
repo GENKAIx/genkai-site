@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Дашборд — Админка GENKAI</title>
+  <link rel="stylesheet" href="../css/site.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="admin-root">
+    <header class="site-header">
+      <div class="container">
+        <a href="../index.html" class="site-logo">GENKAI</a>
+        <nav class="site-nav">
+          <a href="index.html">Дашборд</a>
+          <a href="content.html">Материалы</a>
+          <a href="#" id="logout">Выйти</a>
+        </nav>
+      </div>
+    </header>
+    <main class="section admin-layout">
+      <div class="container">
+        <h1 class="admin-title">Дашборд</h1>
+        <p style="color:var(--text-muted); margin-bottom:1.5rem;">Управление контентом сайта.</p>
+        <div class="cta-grid" style="justify-content:flex-start;">
+          <a href="content.html" class="btn">Список материалов</a>
+          <a href="content-new.html" class="btn btn-outline">Создать материал</a>
+        </div>
+      </div>
+    </main>
+    <footer class="site-footer"><div class="container"><p>Админка GENKAI</p></div></footer>
+  </div>
+  <script>
+    if (sessionStorage.getItem('genkai_admin_ok') !== '1') { location.replace('login.html'); }
+    document.getElementById('logout').onclick = function(e) { e.preventDefault(); sessionStorage.removeItem('genkai_admin_ok'); location.replace('login.html'); };
+  </script>
+</body>
+</html>
