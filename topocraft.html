@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TopoCraft — Редактор карт | GENKAI</title>
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="site-logo">GENKAI</a>
+      <nav class="site-nav">
+        <a href="index.html">Резюме</a>
+        <a href="cases/index.html">Кейсы</a>
+        <a href="articles/index.html">Статьи</a>
+        <a href="glossary/index.html">Нейрословарь</a>
+        <a href="topocraft.html">Редактор карт</a>
+        <a href="admin/login.html">Админка</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section" style="padding-top: 1.75rem;">
+    <div class="container">
+      <h1 class="section-title" style="font-size: 1.35rem; margin-bottom: 1rem;">TopoCraft — Редактор карт</h1>
+      <p style="color: var(--text-muted); margin-bottom: 1rem; max-width: 640px;">
+        Редактор открывается внутри сайта. Управление — как в исходном редакторе (мышь/клавиатура).
+      </p>
+
+      <div
+        style="width: 100%; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: #fff;"
+      >
+        <iframe
+          title="TopoCraft editor"
+          src="maps/topocraft/index.html"
+          style="width: 100%; height: calc(100vh - 210px); border: 0; display: block;"
+        ></iframe>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>GENKAI — Anime AI · TopoCraft</p>
+    </div>
+  </footer>
+</body>
+</html>
+
